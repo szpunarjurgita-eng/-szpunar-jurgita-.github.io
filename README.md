@@ -1,12 +1,9 @@
 # [Jurgita Szpunar] - SOHO Network Defense Blueprint 
-![Ontario PHIPA](https://img.shields.io/badge/Privacy-Ontario_PHIPA_%26_PIPEDA-102C57?style=for-the-
-badge)
-![NIST 800-171](https://img.shields.io/badge/Governance-NIST_SP_800--171_%2F_CMMC-0096A9?style=for-the-
-badge)
-![Windows Event Forensics](https://img.shields.io/badge/Blue_Team-Event_ID_4625_%26_SIEM-
-D98324?style=for-the-badge)
-![Post-Quantum Ready](https://img.shields.io/badge/Crypto--Agility-NIST_FIPS_203_%2F_204-
-9F1239?style=for-the-badge)
+![Ontario PHIPA](https://img.shields.io/badge/Privacy-Ontario_PHIPA_%26_PIPEDA-102C57?style=for-the-badge)
+![NIST 800-171](https://img.shields.io/badge/Governance-NIST_SP_800--171_%2F_CMMC-0096A9?style=for-the-badge)
+![Windows Event Forensics](https://img.shields.io/badge/Blue_Team-Event_ID_4625_%26_SIEM-D98324?style=for-the-badge)
+![Post-Quantum Ready](https://img.shields.io/badge/Crypto--Agility-NIST_FIPS_203_%2F_204-9F1239?style=for-the-badge)
+
 📍 Greater Toronto Area, Ontario, Canada | 🔗 [(https://www.linkedin.com/in/jurgitaszpunar/)] | 📧 [szpunarjurgita@gmail.com]
 > **Target Roles:** Junior Healthcare Privacy & Security Officer | Junior GRC Analyst | Third-Party Risk
 Auditor (TPRM) | SOC Analyst Tier 1
