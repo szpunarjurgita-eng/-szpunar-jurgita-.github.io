@@ -1,4 +1,12 @@
 # [Jurgita Szpunar] - SOHO Network Defense Blueprint 
+![Ontario PHIPA](https://img.shields.io/badge/Privacy-Ontario_PHIPA_%26_PIPEDA-102C57?style=for-the-
+badge)
+![NIST 800-171](https://img.shields.io/badge/Governance-NIST_SP_800--171_%2F_CMMC-0096A9?style=for-the-
+badge)
+![Windows Event Forensics](https://img.shields.io/badge/Blue_Team-Event_ID_4625_%26_SIEM-
+D98324?style=for-the-badge)
+![Post-Quantum Ready](https://img.shields.io/badge/Crypto--Agility-NIST_FIPS_203_%2F_204-
+9F1239?style=for-the-badge)
 📍 Greater Toronto Area, Ontario, Canada | 🔗 [(https://www.linkedin.com/in/jurgitaszpunar/)] | 📧 [szpunarjurgita@gmail.com]
 > **Target Roles:** Junior Healthcare Privacy & Security Officer | Junior GRC Analyst | Third-Party Risk
 Auditor (TPRM) | SOC Analyst Tier 1
@@ -40,3 +48,11 @@ Telnet port 23 via stateful firewall rules; verified SHA-256 Avalanche Effect an
 5. **Unencrypted HTTP Credential Forensics & Linux Lockdown (Labs 2.2 & 3.2):** Extracted cleartext POST
 credentials from PCAP captures (CWE-319) and enforced `chmod 600` / `700` least-privilege directory
 isolation.
+---
+## 📰 Late-2026 Cybersecurity Insights & Continuous Learning
+- Agentic AI & Non-Production Risk (Nov 2026): Following the November 2026 Bell Canada "agentic" threat
+actor breach of a pre-production Maximo provisioning environment, I emphasize strict network
+segmentation and equal hardening across both production and staging/pre-prod infrastructure.
+- Post-Quantum Crypto-Agility (Dec 2026): Tracking NIST FIPS 203 (ML-KEM) / FIPS 204 (ML-DSA) and the
+December 2026 ONCD/NSA/CISA urgent migration advisory to protect long-lived healthcare PHI and
+enterprise data against "Harvest Now, Decrypt Later" attacks.
