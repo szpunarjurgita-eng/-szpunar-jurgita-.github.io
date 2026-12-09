@@ -17,25 +17,24 @@ Northbridge Legal Partners LLP is a 25-person law firm in Mississauga. This proj
 4. Network Architecture and IP Addressing
 • 4 VLANs: 
 • Router, core switch, and 3 access switches; guest Wi-Fi is separate (Labs 1.3, 2.1)
-[Insert your Packet Tracer topology screenshot here, then the VLAN and sub-interface configuration screenshot.]
 
 5. Stateful Firewall Rules
 1.  Allow Staff to Servers, and IT to all VLANs
 2.  Allow Guest to the internet only
 3.  Deny everything else (default-deny)
-[Insert screenshots of your ACL configuration and the successful and failed ping tests.]
+
 
 5. Windows 11 Endpoint Security Baseline
 • Firewall, antivirus, and BitLocker on; automatic updates
 • Standard accounts for staff; MFA; lockout after 5 wrong tries (Labs 3.1, 3.2)
-[Insert screenshots of your Windows Defender Firewall and Local Security Policy settings.]
+
 
 6. Backup and Disaster Recovery Plan
 • 3-2-1 backups (3 copies, 2 media types, 1 offsite)
 • Recovery in 4 hours; data loss limit 24 hours
 
 7. Monitoring and Alerting (SOC Readiness)
-• Alert on failed logins and new admin accounts (Windows events 4625, 4720)
+• Alert on failed logins and new admin accounts 
 • Central SIEM and daily firewall log review (Labs 6.1, 6.2)
 
 8. Secure Communications and Email Defense
@@ -44,7 +43,7 @@ Northbridge Legal Partners LLP is a 25-person law firm in Mississauga. This proj
 
 9. Verification and Attack Surface Testing
 • Nmap scan shows outsiders only filtered ports (Labs 4.1, 4.2)
-[Insert your Nmap output screenshot here.]
+
 
 10. Incident Response Plan
 1.  Contain: disconnect affected computers and block attacker IPs
