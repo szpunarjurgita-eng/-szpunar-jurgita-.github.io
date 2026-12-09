@@ -8,44 +8,58 @@
 > **Target Roles:** Junior Healthcare Privacy & Security Officer | Junior GRC Analyst | Third-Party Risk
 Auditor (TPRM) | SOC Analyst Tier 1
 ---
-## 🛡️ Technical & Governance Skills Matrix
-- **Operating Systems & Hardening:** Windows 11 Security Baselines (UAC, Account Lockout, HVCI), Linux
-CLI (`chmod`, `chown`, RBAC least privilege)
-- **Networking & Perimeter Defense:** TCP/IP, OSI Model, MTR Traceroute, PCAP Traffic Forensics,
-Stateful Firewall ACLs (`wf.msc`, `ufw`)
-- **Detection, SIEM & Threat Intel:** Windows Event Viewer (Event IDs 4624/4625/4720/4672), SIEM Log
-Triage, Passive OSINT (URLScan.io, VirusTotal), Nmap, NIST NVD / CVSS
-- **Cryptography & Future-Readiness:** SHA-256 File Integrity, TLS 1.3 PKI Inspection (Qualys SSL Labs),
-Post-Quantum Lattice Cryptography awareness (NIST FIPS 203/204)
-- **Governance, Privacy & IR:** NIST SP 800-61 Incident Response, Ontario PHIPA & Federal PIPEDA Breach
-Notification, NIST SP 800-171 / CMMC 2.0, 5x5 Qualitative Risk Matrix
----
-## 🏆 Featured Capstone Project: [Track A: SOHO Network Defense Blueprint OR Track B: AI-Assisted OSINT
-Dossier]
-- **Business Scenario:** [e.g., Securing a 6-clinic Ontario medical practice handling 45,000 patient
-EHRs / Auditing an authorized public attack surface]
-- **Key Controls & Tools Used:** [e.g., Cisco Packet Tracer segmented VLANs, Default-Deny Firewall ACLs,
-Windows/Linux baselines OR Google Dorks, URLScan.io, VirusTotal, MITRE ATT&CK TA0043]
-- **Measurable Outcome:** [e.g., Eliminated cleartext Telnet/FTP exposure, isolated Guest Wi-Fi from
-clinical LAN, mapped 100% of findings to Ontario PHIPA & NIST SP 800-171]
----
-## 🧪 Verified Hands-On Lab Portfolio (Skills for Change × Scepter Intelligence)
-1. **Healthcare Ransomware Tabletop & Ontario PHIPA Breach Filing (Lab 7.1):** Led incident command
-containment for a simulated 45,000-EHR clinic attack; preserved volatile RAM and drafted an IPC Ontario
-statutory breach notification under PHIPA s. 12(2).
-2. **CMMC 2.0 / NIST SP 800-171 Gap Assessment & 5x5 Risk Matrix (Lab 7.2):** Audited a Tier-2 Canadian
-aerospace contractor; scored 4 deficiencies (Critical Score 20 shared admin -> 14-day POA&M
-remediation).
-3. **Windows Event Viewer Brute-Force Forensics & SIEM Triage (Labs 6.1 & 6.2):** Correlated Event ID
-4625 (`0xC000006A` vs. `0xC0000064`), Event 4720 backdoor creation, and SIEM cryptominer alerts; mapped
-Log4j (CVE-2021-44228, CVSS 10.0).
-4. **Defensive Firewall Hardening & TLS 1.3 / SHA-256 Integrity (Labs 5.1 & 5.2):** Blocked legacy
-Telnet port 23 via stateful firewall rules; verified SHA-256 Avalanche Effect and Qualys SSL Labs TLS
-1.3 chains.
-5. **Unencrypted HTTP Credential Forensics & Linux Lockdown (Labs 2.2 & 3.2):** Extracted cleartext POST
-credentials from PCAP captures (CWE-319) and enforced `chmod 600` / `700` least-privilege directory
-isolation.
----
+1. Executive Summary
+Northbridge Legal Partners LLP is a 25-person law firm in Mississauga. This project builds a segmented, secure network that blocks attacks, protects client data, and recovers quickly.
+
+2. Target Company Profile
+• 25 staff; key asset is confidential client files.
+
+4. Network Architecture and IP Addressing
+• 4 VLANs: 
+• Router, core switch, and 3 access switches; guest Wi-Fi is separate (Labs 1.3, 2.1)
+[Insert your Packet Tracer topology screenshot here, then the VLAN and sub-interface configuration screenshot.]
+
+5. Stateful Firewall Rules
+1.  Allow Staff to Servers, and IT to all VLANs
+2.  Allow Guest to the internet only
+3.  Deny everything else (default-deny)
+[Insert screenshots of your ACL configuration and the successful and failed ping tests.]
+
+5. Windows 11 Endpoint Security Baseline
+• Firewall, antivirus, and BitLocker on; automatic updates
+• Standard accounts for staff; MFA; lockout after 5 wrong tries (Labs 3.1, 3.2)
+[Insert screenshots of your Windows Defender Firewall and Local Security Policy settings.]
+
+6. Backup and Disaster Recovery Plan
+• 3-2-1 backups (3 copies, 2 media types, 1 offsite)
+• Recovery in 4 hours; data loss limit 24 hours
+
+7. Monitoring and Alerting (SOC Readiness)
+• Alert on failed logins and new admin accounts (Windows events 4625, 4720)
+• Central SIEM and daily firewall log review (Labs 6.1, 6.2)
+
+8. Secure Communications and Email Defense
+• HTTPS only (Lab 2.2)
+• SPF, DKIM, and DMARC against fake emails (Lab 1.2)
+
+9. Verification and Attack Surface Testing
+• Nmap scan shows outsiders only filtered ports (Labs 4.1, 4.2)
+[Insert your Nmap output screenshot here.]
+
+10. Incident Response Plan
+1.  Contain: disconnect affected computers and block attacker IPs
+2.  Recover: restore from backups and reset passwords
+3.  Report to the Privacy Commissioner if harm is likely (Lab 7.1)
+
+11. Risk Assessment and Remediation Plan
+• Top risk: phishing (score 20, Critical); fix with MFA and DMARC
+• Next: shared admin account and lost laptops (High); fix with unique accounts and BitLocker (Lab 7.2)
+
+12. Conclusion
+• Segmentation and strict rules limit damage
+• Monitoring, an incident plan, and backups restore the firm quickly
+
+
 ## 📰 Late-2026 Cybersecurity Insights & Continuous Learning
 - Agentic AI & Non-Production Risk (Nov 2026): Following the November 2026 Bell Canada "agentic" threat
 actor breach of a pre-production Maximo provisioning environment, I emphasize strict network
