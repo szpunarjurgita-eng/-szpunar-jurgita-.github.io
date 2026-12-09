@@ -1,4 +1,4 @@
-# [Jurgita Szpunar] - Cybersecurity & GRC Portfolio
+# [Jurgita Szpunar] - SOHO Network Defense Blueprint 
 📍 Greater Toronto Area, Ontario, Canada | 🔗 [(https://www.linkedin.com/in/jurgitaszpunar/)] | 📧 [szpunarjurgita@gmail.com]
 > **Target Roles:** Junior Healthcare Privacy & Security Officer | Junior GRC Analyst | Third-Party Risk
 Auditor (TPRM) | SOC Analyst Tier 1
