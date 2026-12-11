@@ -58,6 +58,13 @@ Northbridge Legal Partners LLP is a 25-person law firm in Mississauga. This proj
 • Segmentation and strict rules limit damage
 • Monitoring, an incident plan, and backups restore the firm quickly
 
+### 🔐 Live Threat Triage & Post-Quantum CBOM Audit (Lab 9.2 - Dec 2026)
+- Active Vulnerability Triage: Analyzed live 2026 actively exploited CVEs (`[INSERT YOUR CVE #1]` &
+`[INSERT YOUR CVE #2]`) via the CISA KEV Catalog and mapped compensating controls against agentic
+exploitation speed.
+- Post-Quantum Crypto-Agility (CBOM): Built a 5-asset Cryptographic Bill of Materials mapping legacy
+RSA/ECC clinical & enterprise assets to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) aligned with EO
+14412 and the Dec 2026 ONCD/NSA/CISA PQC advisory.
 
 ## 📰 Late-2026 Cybersecurity Insights & Continuous Learning
 - Agentic AI & Non-Production Risk (Nov 2026): Following the November 2026 Bell Canada "agentic" threat
