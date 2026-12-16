@@ -6,7 +6,11 @@
 
 📍 Greater Toronto Area, Ontario, Canada | 🔗 [(https://www.linkedin.com/in/jurgitaszpunar/)] | 📧 [szpunarjurgita@gmail.com]
 > **Target Roles:**  Network Support Analyst (NOC 22220), Junior SOC Analyst, Systems Administrator.
----
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------
 Executive Summary
 
 True North Legal Partners is a 25-person law firm in Toronto that protects sensitive client files, so a cyberattack or outage would seriously hurt both clients and the business. To keep the firm safe, I designed a practical security plan that splits the network into four separate zones—staff, servers, IT, and guests—and uses strict firewall rules to block everything except necessary traffic. I also created security settings for the firm's Windows 11 computers, set up backups that can restore key systems within four hours, and wrote clear plans for watching for threats, handling ransomware, and tackling the biggest risks first. Finally, I built and tested the network in Cisco Packet Tracer to prove that staff can access the servers, guests can only use the internet, and staff cannot get into IT systems.
