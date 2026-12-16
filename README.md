@@ -226,6 +226,8 @@ Below screenshots show how to check open ports safely and see if a software vers
 
 
 If Ransomware Hits
+
+
 Prepare: Decide ahead of time who handles what (such as who leads the response, handles technical fixes, manages privacy rules, and talks to people). Keep clean offline backups and an up-to-date contact list.
 
 Detect: Treat a security alert or a ransom note as a top-priority emergency right away.
