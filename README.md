@@ -11,9 +11,6 @@ Executive Summary
 
 True North Legal Partners is a 25-person law firm in Toronto that protects sensitive client files, so a cyberattack or outage would seriously hurt both clients and the business. To keep the firm safe, I designed a practical security plan that splits the network into four separate zones—staff, servers, IT, and guests—and uses strict firewall rules to block everything except necessary traffic. I also created security settings for the firm's Windows 11 computers, set up backups that can restore key systems within four hours, and wrote clear plans for watching for threats, handling ransomware, and tackling the biggest risks first. Finally, I built and tested the network in Cisco Packet Tracer to prove that staff can access the servers, guests can only use the internet, and staff cannot get into IT systems.
 
-About The Company
-
-True North Legal Partners LLP is a 25-person law firm in Toronto, Ontario that protects sensitive client case files, contracts, billing records, and emails. Because the firm must follow Canada's PIPEDA privacy law and the Law Society's strict confidentiality rules, its main security goals are to keep client data private, keep daily operations running, stop attacks from spreading, and recover quickly if something goes wrong. To achieve this, the firm focuses on defending against its biggest everyday risks, including phishing emails, ransomware, lost laptops, simple staff mistakes, and unsecured guest Wi-Fi.
 
 Network Structure 
 
@@ -25,7 +22,6 @@ Staff (VLAN 10, 10.20.10.0/24 for 23 computers),
 Servers (VLAN 20, 10.20.20.0/24 for three case management, file, and backup servers), 
 
 IT (VLAN 30, 10.20.30.0/24 for two admin computers),  
-
 
 Guests (VLAN 40, 10.20.40.0/24 for visitor devices). 
 
