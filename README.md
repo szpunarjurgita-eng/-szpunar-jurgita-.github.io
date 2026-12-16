@@ -252,6 +252,13 @@ Learn: Review what happened after the dust settles and practice the response pla
 
 Do not pay the ransom: Paying does not guarantee you will get your files back or stop further demands, and it does not erase your legal duty to report the breach.
 
+
+
+
+
+
+
+
 *This exercise lets you practice making calm, step-by-step decisions during a simulated ransomware attack without needing any software.
 
 If Ransomware Hits Law Firm 
