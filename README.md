@@ -5,58 +5,17 @@
 ![Post-Quantum Ready](https://img.shields.io/badge/Crypto--Agility-NIST_FIPS_203_%2F_204-9F1239?style=for-the-badge)
 
 📍 Greater Toronto Area, Ontario, Canada | 🔗 [(https://www.linkedin.com/in/jurgitaszpunar/)] | 📧 [szpunarjurgita@gmail.com]
-> **Target Roles:** Junior Healthcare Privacy & Security Officer | Junior GRC Analyst | Third-Party Risk
-Auditor (TPRM) | SOC Analyst Tier 1
+> **Target Roles:**  Network Support Analyst (NOC 22220), Junior SOC Analyst, Systems Administrator.
 ---
 1. Executive Summary
-Northbridge Legal Partners LLP is a 25-person law firm in Mississauga. This project builds a segmented, secure network that blocks attacks, protects client data, and recovers quickly.
-
-2. Target Company Profile
-• 25 staff; key asset is confidential client files.
-
-4. Network Architecture and IP Addressing
-• 4 VLANs: 
-• Router, core switch, and 3 access switches; guest Wi-Fi is separate (Labs 1.3, 2.1)
-
-5. Stateful Firewall Rules
-1.  Allow Staff to Servers, and IT to all VLANs
-2.  Allow Guest to the internet only
-3.  Deny everything else (default-deny)
+True North Legal Partners is a 25-person law firm in Toronto that protects sensitive client files, so a cyberattack or outage would seriously hurt both clients and the business. To keep the firm safe, I designed a practical security plan that splits the network into four separate zones—staff, servers, IT, and guests—and uses strict firewall rules to block everything except necessary traffic. I also created security settings for the firm's Windows 11 computers, set up backups that can restore key systems within four hours, and wrote clear plans for watching for threats, handling ransomware, and tackling the biggest risks first. Finally, I built and tested the network in Cisco Packet Tracer to prove that staff can access the servers, guests can only use the internet, and staff cannot get into IT systems.
 
 
-5. Windows 11 Endpoint Security Baseline
-• Firewall, antivirus, and BitLocker on; automatic updates
-• Standard accounts for staff; MFA; lockout after 5 wrong tries (Labs 3.1, 3.2)
 
 
-6. Backup and Disaster Recovery Plan
-• 3-2-1 backups (3 copies, 2 media types, 1 offsite)
-• Recovery in 4 hours; data loss limit 24 hours
-
-7. Monitoring and Alerting (SOC Readiness)
-• Alert on failed logins and new admin accounts 
-• Central SIEM and daily firewall log review (Labs 6.1, 6.2)
-
-8. Secure Communications and Email Defense
-• HTTPS only (Lab 2.2)
-• SPF, DKIM, and DMARC against fake emails (Lab 1.2)
-
-9. Verification and Attack Surface Testing
-• Nmap scan shows outsiders only filtered ports (Labs 4.1, 4.2)
 
 
-10. Incident Response Plan
-1.  Contain: disconnect affected computers and block attacker IPs
-2.  Recover: restore from backups and reset passwords
-3.  Report to the Privacy Commissioner if harm is likely (Lab 7.1)
 
-11. Risk Assessment and Remediation Plan
-• Top risk: phishing (score 20, Critical); fix with MFA and DMARC
-• Next: shared admin account and lost laptops (High); fix with unique accounts and BitLocker (Lab 7.2)
-
-12. Conclusion
-• Segmentation and strict rules limit damage
-• Monitoring, an incident plan, and backups restore the firm quickly
 
 ### 🔐 Live Threat Triage & Post-Quantum CBOM Audit (Lab 9.2 - Dec 2026)
 - Active Vulnerability Triage: Analyzed live 2026 actively exploited CVEs (`[INSERT YOUR CVE #1]` &
