@@ -218,8 +218,96 @@ Screenshots shows how an analyst checks what an organization exposes publicly wi
 <img width="1153" height="648" alt="Testing and defense III" src="https://github.com/user-attachments/assets/8ca21947-b869-4989-b4be-f439b0d50415" />
 
 
+Below screenshots show how to check open ports safely and see if a software version has known security issues.
+
+<img width="1249" height="672" alt="NIST I " src="https://github.com/user-attachments/assets/ee534363-ca17-40df-8cd9-fe14a7ed8ae1" />
+
+<img width="1282" height="619" alt="Hackertarget I" src="https://github.com/user-attachments/assets/c3e19713-ddaa-41e4-80e4-a59798dac7e9" />
 
 
+If Ransomware Hits
+Prepare: Decide ahead of time who handles what (such as who leads the response, handles technical fixes, manages privacy rules, and talks to people). Keep clean offline backups and an up-to-date contact list.
+
+Detect: Treat a security alert or a ransom note as a top-priority emergency right away.
+
+Contain: Disconnect affected computers from the network to stop spreading, but leave them powered on so clues in active memory (RAM) are not wiped out. Block the attacker's addresses, and avoid signing into main servers with accounts that might already be stolen.
+
+Recover: Rebuild infected computers from clean copies, restore clean backups, reset passwords, and turn on multi-factor authentication (MFA).
+
+Report: Under PIPEDA, notify the Privacy Commissioner and affected people if there is a real risk of serious harm, and keep breach records for 24 months (for healthcare data under Ontario PHIPA, notify the privacy commissioner without delay when health information is exposed or stolen).
+
+Learn: Review what happened after the dust settles and practice the response plan at least once a year.
+
+Do not pay the ransom: Paying does not guarantee you will get your files back or stop further demands, and it does not erase your legal duty to report the breach.
+
+*This exercise lets you practice making calm, step-by-step decisions during a simulated ransomware attack without needing any software.
+
+If Ransomware Hits Law Firm 
+
+Group jobs: IT unplugs infected computers and blocks bad addresses; Servers stays on at first to save clues, then gets wiped and restored; Staff reports alerts, stops using infected PCs, and resets passwords with two-step sign-in (MFA); Clients gets clear updates if their info was affected.
+
+Stop the spread: Unplug infected machines from the network right away, leave power on so memory clues stay, and don't use admin logins that might be stolen. 
+
+Report and don't pay: Under PIPEDA, notify the Privacy Commissioner and affected people if there's a real risk of serious harm, and keep records for 24 months (under PHIPA, report health data breaches right away). Never pay the ransom. 
+
+Rebuild and practice: Rebuild from clean copies, restore clean backups, reset passwords with MFA, and practice once a year. 
+
+
+Biggest Risks
+
+Risk score: Likelihood (1–5) × impact (1–5). 20+ = critical, 12–19 = high, 6–11 = medium.
+
+Phishing steals passwords (20 – Critical): Add two-step sign-in (MFA), email checks (DMARC), and staff training in 14 days.
+
+Shared admin accounts (16 – High): Give each admin their own account in 14 days.
+
+Ransomware spreads to servers (15 – High): Separate network zones, tighten access rules, and keep safe backups in 30 days.
+
+Lost or stolen laptop (15 – High): Turn on BitLocker encryption and remote wipe in 7 days.
+
+Guest Wi-Fi reaches internal network (8 – Medium): Test guest blocks in 7 days.
+
+Recovery plan never tested (8 – Medium): Run a yearly drill and test restores every 3 months in 60 days.
+
+Ownership: Every risk has someone in charge and a clear deadline.
+
+See table for the reference  Attach Biggest Risk screenshot
+
+<img width="800" height="404" alt="Biggest Risk - table " src="https://github.com/user-attachments/assets/e9f67b8e-050d-4541-9a2e-e44e1c81899d" />
+
+
+Conclusion
+
+This plan protects a small law firm with layers of safety. Splitting the network stops a hacker from reaching everything, while strict firewall rules and locked-down computers make breaking in much harder. Watching logs, having a response plan, and testing backups also help the firm get back on its feet fast. Through this project, I practiced splitting networks, setting firewall rules, locking down Windows and Linux computers, checking logs, planning responses, and scoring risks—and next steps could add a stronger firewall, tighter network checks, and a full monitoring system.
+
+
+Labs Used in This Project
+
+Lab 1.2: Phishing emails
+
+Lab 1.3: Packet Tracer
+
+Lab 2.1: Routing and traceroute
+
+Lab 2.2: HTTP and HTTPS
+
+Lab 3.1: Windows hardening
+
+Lab 3.2: Linux permissions
+
+Lab 4.1: OSINT
+
+Lab 4.2: Nmap
+
+Lab 5.2: Hashing and certificates
+
+Lab 6.1: Windows event logs
+
+Lab 6.2: SIEM and vulnerabilities
+
+Lab 7.1: Ransomware tabletop
+
+Lab 7.2: Risk matrix
 
 ### 🔐 Live Threat Triage & Post-Quantum CBOM Audit (Lab 9.2 - Dec 2026)
 - Active Vulnerability Triage: Analyzed live 2026 actively exploited CVEs (`[INSERT YOUR CVE #1]` &
