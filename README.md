@@ -135,6 +135,90 @@ Billing
 Guest Wi-Fi
 
 
+Watching for Attacks
+
+
+To catch hackers early, the network watches for strange activity and sends warnings right away.
+
+Fast warnings: IT gets an alert right away if someone fails to log in 10 or more times on one account in 5 minutes, if a new admin account is made, if antivirus finds a virus that is not cleaned up within an hour, or if a backup fails.
+
+Daily checks: Someone checks the blocked firewall logs every day to spot weird traffic.
+
+All logs in one place: Logs from computers, servers, and the firewall go into one main tool (like Wazuh). If one address has lots of failed logins and then gets in, the tool sends a high alert and blocks that address.
+
+Updates and saved logs: Updates are checked against the NIST list, and the biggest dangers on the CISA list get fixed first. All security logs are saved for at least 90 days.
+
+Watching for secret crypto miners: Checking CISA for cudominer.exe and reading CISA's advice on hidden crypto mining showed why we must watch for unknown programs. Secret miners steal computer power, slow devices down, and raise power or cloud bills, so keeping antivirus on, updating software, limiting admin powers, and watching logs helps catch them early.
+
+https://www.cisa.gov/staying-secure-large-scale-events
+
+Windows Event Numbers to Watch
+
+4625 (Failed login): Lots of these mean someone might be guessing passwords.
+
+4624 (Good login): Checked right after failed logins to see if the hacker got in.
+
+4720 (New account): Someone made a new user account, which could be a secret way back in.
+
+4672 (Admin powers): Someone was given full admin control.
+
+1102 or 104 (Logs deleted): Someone erased the logs to hide what they did.
+
+TryHackMe.com https://tryhackme.com/room/introtosiem?utm_campaign=social_share&utm_medium=social&utm_content=share-completed-room&utm_source=copy&share_date=2026-12-15&sharerId=6ad159e13b65d2c21c39bc41 
+
+
+<img width="1332" height="674" alt="Try Hack ME - SIEM cudominder exe " src="https://github.com/user-attachments/assets/016c3950-d231-4d24-8bd4-f4f8b99a8c7f" />
+<img width="1365" height="682" alt="Try Hack ME - SIEM cudominder exe  png I" src="https://github.com/user-attachments/assets/9a599111-089a-45ff-a92a-57d6b37b469b" />
+
+<img width="554" height="504" alt="Watch for Attackers screen 1 " src="https://github.com/user-attachments/assets/ee0d8c3b-0371-4f25-8725-c098f12b5b53" />
+
+<img width="1358" height="691" alt="Watch for Attacks screen " src="https://github.com/user-attachments/assets/3fd3e947-5865-4664-8805-21265ebbe0ff" />
+
+
+Safe Web and Email
+
+
+To keep websites, emails, and saved files safe from snooping and fakes, the company uses strong locks and checks.
+
+Safe web browsing only (Lab 2.2): In the lab, logging in on plain HTTP showed the username and password in plain sight. To stop this, the company uses HTTPS everywhere, sends regular web traffic (port 80) straight to HTTPS, and turns on HSTS so browsers always use a locked connection.
+
+Stopping fake emails (Lab 1.2): The company sets up SPF, DKIM, and DMARC so outsiders cannot pretend to be the company. Staff also check the From, Return-Path, and Reply-To email addresses—if they do not match, it is likely a scam email.
+
+Fast action on scam emails: If a phishing email gets through, IT blocks the sender, deletes the message from every inbox, and resets passwords right away if anyone clicked the link.
+
+
+<img width="1043" height="697" alt="Skillsfor change developer tools and certificate " src="https://github.com/user-attachments/assets/3d8f704f-615d-4d48-94ae-735011f0473e" />
+
+
+<img width="1291" height="711" alt="Skillsfor change developer tools and certificate  I" src="https://github.com/user-attachments/assets/67fbbca7-e1a2-4a9d-afe7-cba058907974" />
+
+<img width="1303" height="682" alt="AP address " src="https://github.com/user-attachments/assets/32d16683-344e-46fe-988a-623c86577a7a" />
+
+<img width="1283" height="680" alt="IP Address 1" src="https://github.com/user-attachments/assets/c21e97ea-8492-49b5-9d93-b37a4ebfe5e0" />
+
+
+Protecting saved data. Backups are checked with SHA-256 digital fingerprints to make sure no one changed them. Saved files are scrambled with encryption, passwords are stored as scrambled hashes instead of plain words, and website security certificates come from a trusted provider.
+
+<img width="1341" height="645" alt="Github - SHA2 " src="https://github.com/user-attachments/assets/9621122c-6963-4d86-8dcd-b3ae52ba5ee8" />
+
+<img width="1354" height="644" alt="Github - SHA2  I" src="https://github.com/user-attachments/assets/74a007bb-a402-4e18-9489-204e28a4f8e3" />
+
+<img width="1359" height="641" alt="Github - SHA2  II " src="https://github.com/user-attachments/assets/7de13024-f998-470f-bce5-306955baf845" />
+
+Testing the Defenses
+
+Checking open doors with Nmap: I use Nmap to check which network doors (ports) are open and what software is running behind them.   Guest access stays blocked: From the guest network, ports should show as filtered (blocked by a firewall) so guests cannot reach internal computers.   Staff access stays limited: From the staff network, only needed services should stay open, while risky old services like Telnet (port 23) and FTP (port 21) stay closed.   Checking for old software risks: I look up the software versions found during scans in the NIST database (NVD) to spot known weaknesses and outdated versions.   Checking public exposure safely: I check what information is publicly visible online using Google searches, URLScan.io, and VirusTotal instead of probing private systems.   Staying within legal limits: Because this company is fictional, I only test against the allowed practice site scanme.nmap.org and my own lab machine—scanning random or unauthorized networks without permission can break the law in Canada.   
+
+Screenshots shows how an analyst checks what an organization exposes publicly without touching its servers directly. 
+
+<img width="1279" height="667" alt="Testing and Defense - screen I" src="https://github.com/user-attachments/assets/c0313f38-15d5-4ace-ba3f-5a56329af316" />
+
+<img width="1200" height="632" alt="Testing and Defense - screen II" src="https://github.com/user-attachments/assets/997352a2-46b0-4c4a-87a7-29927380d723" />
+
+<img width="1153" height="648" alt="Testing and defense III" src="https://github.com/user-attachments/assets/8ca21947-b869-4989-b4be-f439b0d50415" />
+
+
+
 
 
 ### 🔐 Live Threat Triage & Post-Quantum CBOM Audit (Lab 9.2 - Dec 2026)
