@@ -16,26 +16,17 @@ Executive Summary
 True North Legal Partners is a 25-person law firm in Toronto that protects sensitive client files, so a cyberattack or outage would seriously hurt both clients and the business. To keep the firm safe, I designed a practical security plan that splits the network into four separate zones—staff, servers, IT, and guests—and uses strict firewall rules to block everything except necessary traffic. I also created security settings for the firm's Windows 11 computers, set up backups that can restore key systems within four hours, and wrote clear plans for watching for threats, handling ransomware, and tackling the biggest risks first. Finally, I built and tested the network in Cisco Packet Tracer to prove that staff can access the servers, guests can only use the internet, and staff cannot get into IT systems.
 
 
+
+------------------------------------------------------------------------------------------------------------------------------------------
 Network Structure 
 
 
 To keep the network secure, I divided it into four separate groups called VLANs—each with its own address range—so that if a hacker gets into one area, they cannot easily reach the others: 
 
-Staff (VLAN 10, 10.20.10.0/24 for 23 computers), 
-
-Servers (VLAN 20, 10.20.20.0/24 for three case management, file, and backup servers), 
-
-IT (VLAN 30, 10.20.30.0/24 for two admin computers),  
-
-Guests (VLAN 40, 10.20.40.0/24 for visitor devices). 
-
 One main router connects to the internet and a central core switch, which branches out to smaller switches for Staff, Servers, and IT, while Guest Wi-Fi stays isolated with internet-only access. Servers and IT computers use fixed IP addresses, staff and guests receive theirs automatically through DHCP, unused switch ports are turned off, and only IT can manage the network equipment. The router uses each group's default gateway to pass traffic between VLANs, enforces firewall rules through access control lists (ACLs), and lowers every packet's Time to Live (TTL) by one to prevent endless loops—all of which I verified step-by-step in Cisco Packet Tracer's Simulation Mode.
 
 
 <img width="1348" height="689" alt="CISCO" src="https://github.com/user-attachments/assets/1b459b4c-2f5a-4eb5-8388-665ad021fb71" />
-
-
-Network Design
 
 I split the network into four separate groups (called VLANs) so everything stays organized and safe. If a hacker gets into one group, they cannot easily get into the others.
 
@@ -67,7 +58,7 @@ In Packet Tracer, I watched a single piece of data move step by step from the co
 
 
 
-
+---------------------------------------------------------------------------------------------------------------------------------------
 Firewall Rules
 
 The main rule of the firewall is simple: block everything unless a rule specifically lets it through. This is called a "default-deny" setup.
@@ -96,7 +87,7 @@ A guest device could still use the internet (worked).
 
 <img width="747" height="718" alt="PC2 - Guest screenshot" src="https://github.com/user-attachments/assets/5bdef540-ce62-4c85-b04c-b0fa550f94dc" />
 
-
+--------------------------------------------------------------------------------------------------------------------------------------
 Windows 11 and Linux Security
 
 
@@ -144,7 +135,7 @@ Guest Wi-Fi
 
 
 
-
+-------------------------------------------------------------------------------------------------------------------------------------
 
 Watching for Attacks
 
@@ -186,6 +177,8 @@ TryHackMe.com https://tryhackme.com/room/introtosiem?utm_campaign=social_share&u
 <img width="1358" height="691" alt="Watch for Attacks screen " src="https://github.com/user-attachments/assets/3fd3e947-5865-4664-8805-21265ebbe0ff" />
 
 
+
+---------------------------------------------------------------------------------------------------------------------------------
 Safe Web and Email
 
 
@@ -216,6 +209,10 @@ Protecting saved data. Backups are checked with SHA-256 digital fingerprints to 
 
 <img width="1359" height="641" alt="Github - SHA2  II " src="https://github.com/user-attachments/assets/7de13024-f998-470f-bce5-306955baf845" />
 
+
+
+
+---------------------------------------------------------------------------------------------------------------------------------------
 Testing the Defenses
 
 Checking open doors with Nmap: I use Nmap to check which network doors (ports) are open and what software is running behind them.   Guest access stays blocked: From the guest network, ports should show as filtered (blocked by a firewall) so guests cannot reach internal computers.   Staff access stays limited: From the staff network, only needed services should stay open, while risky old services like Telnet (port 23) and FTP (port 21) stay closed.   Checking for old software risks: I look up the software versions found during scans in the NIST database (NVD) to spot known weaknesses and outdated versions.   Checking public exposure safely: I check what information is publicly visible online using Google searches, URLScan.io, and VirusTotal instead of probing private systems.   Staying within legal limits: Because this company is fictional, I only test against the allowed practice site scanme.nmap.org and my own lab machine—scanning random or unauthorized networks without permission can break the law in Canada.   
@@ -236,6 +233,8 @@ Below screenshots show how to check open ports safely and see if a software vers
 <img width="1282" height="619" alt="Hackertarget I" src="https://github.com/user-attachments/assets/c3e19713-ddaa-41e4-80e4-a59798dac7e9" />
 
 
+
+---------------------------------------------------------------------------------------------------------------------------------------
 If Ransomware Hits
 
 
@@ -266,6 +265,9 @@ Report and don't pay: Under PIPEDA, notify the Privacy Commissioner and affected
 Rebuild and practice: Rebuild from clean copies, restore clean backups, reset passwords with MFA, and practice once a year. 
 
 
+
+
+-----------------------------------------------------------------------------------------------------------------------------------
 Biggest Risks
 
 Risk score: Likelihood (1–5) × impact (1–5). 20+ = critical, 12–19 = high, 6–11 = medium.
@@ -289,13 +291,18 @@ See table for the reference  Attach Biggest Risk screenshot
 <img width="800" height="404" alt="Biggest Risk - table " src="https://github.com/user-attachments/assets/e9f67b8e-050d-4541-9a2e-e44e1c81899d" />
 
 
+
+
+----------------------------------------------------------------------------------------------------------------------------------
 Conclusion
 
 This plan protects a small law firm with layers of safety. Splitting the network stops a hacker from reaching everything, while strict firewall rules and locked-down computers make breaking in much harder. Watching logs, having a response plan, and testing backups also help the firm get back on its feet fast. Through this project, I practiced splitting networks, setting firewall rules, locking down Windows and Linux computers, checking logs, planning responses, and scoring risks—and next steps could add a stronger firewall, tighter network checks, and a full monitoring system.
 
 
-Labs Used in This Project
 
+
+------------------------------------------------------------------------------------------------------------------------------------
+Labs Used in This Project
 
 
 Lab 1.2: Phishing emails
@@ -324,20 +331,4 @@ Lab 7.1: Ransomware tabletop
 
 Lab 7.2: Risk matrix
 
-
-
-### 🔐 Live Threat Triage & Post-Quantum CBOM Audit (Lab 9.2 - Dec 2026)
-- Active Vulnerability Triage: Analyzed live 2026 actively exploited CVEs (`[INSERT YOUR CVE #1]` &
-`[INSERT YOUR CVE #2]`) via the CISA KEV Catalog and mapped compensating controls against agentic
-exploitation speed.
-- Post-Quantum Crypto-Agility (CBOM): Built a 5-asset Cryptographic Bill of Materials mapping legacy
-RSA/ECC clinical & enterprise assets to NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) aligned with EO
-14412 and the Dec 2026 ONCD/NSA/CISA PQC advisory.
-
-## 📰 Late-2026 Cybersecurity Insights & Continuous Learning
-- Agentic AI & Non-Production Risk (Nov 2026): Following the November 2026 Bell Canada "agentic" threat
-actor breach of a pre-production Maximo provisioning environment, I emphasize strict network
-segmentation and equal hardening across both production and staging/pre-prod infrastructure.
-- Post-Quantum Crypto-Agility (Dec 2026): Tracking NIST FIPS 203 (ML-KEM) / FIPS 204 (ML-DSA) and the
-December 2026 ONCD/NSA/CISA urgent migration advisory to protect long-lived healthcare PHI and
-enterprise data against "Harvest Now, Decrypt Later" attacks.
+-----------------------------------------------------------------------------------------------------------------------------------
