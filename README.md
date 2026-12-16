@@ -15,6 +15,25 @@ About The Company
 
 True North Legal Partners LLP is a 25-person law firm in Toronto, Ontario that protects sensitive client case files, contracts, billing records, and emails. Because the firm must follow Canada's PIPEDA privacy law and the Law Society's strict confidentiality rules, its main security goals are to keep client data private, keep daily operations running, stop attacks from spreading, and recover quickly if something goes wrong. To achieve this, the firm focuses on defending against its biggest everyday risks, including phishing emails, ransomware, lost laptops, simple staff mistakes, and unsecured guest Wi-Fi.
 
+Network Structure 
+
+
+To keep the network secure, I divided it into four separate groups called VLANs—each with its own address range—so that if a hacker gets into one area, they cannot easily reach the others: 
+
+Staff (VLAN 10, 10.20.10.0/24 for 23 computers), 
+
+Servers (VLAN 20, 10.20.20.0/24 for three case management, file, and backup servers), 
+
+IT (VLAN 30, 10.20.30.0/24 for two admin computers),  
+
+
+Guests (VLAN 40, 10.20.40.0/24 for visitor devices). 
+
+One main router connects to the internet and a central core switch, which branches out to smaller switches for Staff, Servers, and IT, while Guest Wi-Fi stays isolated with internet-only access. Servers and IT computers use fixed IP addresses, staff and guests receive theirs automatically through DHCP, unused switch ports are turned off, and only IT can manage the network equipment. The router uses each group's default gateway to pass traffic between VLANs, enforces firewall rules through access control lists (ACLs), and lowers every packet's Time to Live (TTL) by one to prevent endless loops—all of which I verified step-by-step in Cisco Packet Tracer's Simulation Mode.
+
+
+
+
 Network Design
 
 I split the network into four separate groups (called VLANs) so everything stays organized and safe. If a hacker gets into one group, they cannot easily get into the others.
