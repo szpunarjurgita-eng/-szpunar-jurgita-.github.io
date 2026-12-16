@@ -32,7 +32,8 @@ Guests (VLAN 40, 10.20.40.0/24 for visitor devices).
 One main router connects to the internet and a central core switch, which branches out to smaller switches for Staff, Servers, and IT, while Guest Wi-Fi stays isolated with internet-only access. Servers and IT computers use fixed IP addresses, staff and guests receive theirs automatically through DHCP, unused switch ports are turned off, and only IT can manage the network equipment. The router uses each group's default gateway to pass traffic between VLANs, enforces firewall rules through access control lists (ACLs), and lowers every packet's Time to Live (TTL) by one to prevent endless loops—all of which I verified step-by-step in Cisco Packet Tracer's Simulation Mode.
 
 
-TO BE DELIVERED!!!!
+<img width="1348" height="689" alt="CISCO" src="https://github.com/user-attachments/assets/1b459b4c-2f5a-4eb5-8388-665ad021fb71" />
+
 
 Network Design
 
@@ -47,11 +48,13 @@ VLAN 30 (IT): 10.20.30.0/24 for 2 IT computers
 VLAN 40 (Guests): 10.20.40.0/24 for visitor phones and laptops
 
 How It Works
+
 One main router connects to the internet and to a main switch. That switch connects to smaller switches for Staff, Servers, and IT. Guest Wi-Fi is kept completely separate so visitors can only use the internet and cannot reach company files.
 
 The router moves data between the groups and checks rules (ACLs) to block traffic that should not be allowed. Servers and IT computers keep the same address all the time, while Staff and Guests get theirs automatically. Unused ports on the switches are turned off, and only IT can change switch and router settings. Every group also uses the router as its main exit door (default gateway) so devices can reach outside their own group.
 
 Packet Tracer Testing
+
 In Packet Tracer, I watched a single piece of data move step by step from the computer, through the router and rule check, and out to its destination. Each time data passes through a router, its timer (TTL) drops by 1 so it cannot loop around the network forever.
 
 
@@ -60,6 +63,10 @@ In Packet Tracer, I watched a single piece of data move step by step from the co
 <img width="1349" height="706" alt="Screenshot Router 2 " src="https://github.com/user-attachments/assets/a7df19f6-67fe-480e-8f70-a1c53ba5d8fd" />
 
 <img width="691" height="717" alt="PC0 Screenshots " src="https://github.com/user-attachments/assets/cb7b749f-1c1b-4007-b92e-b64f1ba833fe" />
+
+
+
+
 
 Firewall Rules
 
@@ -78,6 +85,7 @@ Internet Traffic: Anything coming in from the internet that nobody asked for is 
 Everything Else: Blocked by default.
 
 What I Tested
+
 A staff computer could reach the case-management server (worked).
 
 A staff computer could not reach an IT computer (blocked).
@@ -133,6 +141,9 @@ File shares
 Billing
 
 Guest Wi-Fi
+
+
+
 
 
 Watching for Attacks
@@ -285,6 +296,8 @@ This plan protects a small law firm with layers of safety. Splitting the network
 
 Labs Used in This Project
 
+
+
 Lab 1.2: Phishing emails
 
 Lab 1.3: Packet Tracer
@@ -310,6 +323,8 @@ Lab 6.2: SIEM and vulnerabilities
 Lab 7.1: Ransomware tabletop
 
 Lab 7.2: Risk matrix
+
+
 
 ### 🔐 Live Threat Triage & Post-Quantum CBOM Audit (Lab 9.2 - Dec 2026)
 - Active Vulnerability Triage: Analyzed live 2026 actively exploited CVEs (`[INSERT YOUR CVE #1]` &
