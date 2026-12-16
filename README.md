@@ -32,7 +32,7 @@ Guests (VLAN 40, 10.20.40.0/24 for visitor devices).
 One main router connects to the internet and a central core switch, which branches out to smaller switches for Staff, Servers, and IT, while Guest Wi-Fi stays isolated with internet-only access. Servers and IT computers use fixed IP addresses, staff and guests receive theirs automatically through DHCP, unused switch ports are turned off, and only IT can manage the network equipment. The router uses each group's default gateway to pass traffic between VLANs, enforces firewall rules through access control lists (ACLs), and lowers every packet's Time to Live (TTL) by one to prevent endless loops—all of which I verified step-by-step in Cisco Packet Tracer's Simulation Mode.
 
 
-
+TO BE DELIVERED!!!!
 
 Network Design
 
@@ -54,7 +54,6 @@ The router moves data between the groups and checks rules (ACLs) to block traffi
 Packet Tracer Testing
 In Packet Tracer, I watched a single piece of data move step by step from the computer, through the router and rule check, and out to its destination. Each time data passes through a router, its timer (TTL) drops by 1 so it cannot loop around the network forever.
 
-TO BE DELIVERED!!!!
 
 <img width="1122" height="713" alt="Cisco PT" src="https://github.com/user-attachments/assets/a56cf740-2a07-4e68-8f98-a62514641fa0" />
 
@@ -63,6 +62,7 @@ TO BE DELIVERED!!!!
 <img width="691" height="717" alt="PC0 Screenshots " src="https://github.com/user-attachments/assets/cb7b749f-1c1b-4007-b92e-b64f1ba833fe" />
 
 Firewall Rules
+
 The main rule of the firewall is simple: block everything unless a rule specifically lets it through. This is called a "default-deny" setup.
 
 Staff: Can reach the servers to open case files, but cannot reach the IT computers.
@@ -87,6 +87,52 @@ A guest device could not reach any internal group (blocked).
 A guest device could still use the internet (worked).
 
 <img width="747" height="718" alt="PC2 - Guest screenshot" src="https://github.com/user-attachments/assets/5bdef540-ce62-4c85-b04c-b0fa550f94dc" />
+
+
+Windows 11 and Linux Security
+
+
+Every Windows 11 computer has basic protections turned on to block malware, protect data if a device is lost or stolen, and stop unauthorized changes.
+
+Built-in protection: Windows Defender Firewall and antivirus stay turned on, drive encryption (BitLocker) and memory integrity are enabled, and automatic updates run with IT checking for patches every week.
+
+Login and account rules: Passwords must be at least 14 characters long, accounts lock for 30 minutes after 5 failed login tries, and multi-factor authentication (MFA) is required for email and remote access.
+
+Limited access: Staff use regular accounts while only IT has admin rights, prompts always ask before making big changes (UAC), Remote Registry is turned off, screens lock after 10 minutes, and only approved USB drives are allowed.
+
+Staff training: Everyone completes phishing training once a year to spot fake emails and links.
+
+On any Linux server, only the file owner can read or write client files (chmod 600), wide-open permissions like chmod 777 are not allowed, and people use normal accounts rather than the full admin (root) account for everyday work.
+
+<img width="652" height="410" alt="Command Prompt - password and lockout settings" src="https://github.com/user-attachments/assets/9030e35b-6ab8-4c0f-94d2-87bfd3ebc238" />
+
+
+Backups and Recovery
+
+
+To make sure the company never loses important work or stays down for long after a crash or cyberattack, backups run on a regular schedule.
+
+What gets backed up: The case-management server, client files, email, and billing data.
+
+Backup schedule: A small backup runs every day to save new changes, and a full backup runs once a week.
+
+The 3-2-1 rule: Keep 3 total copies of the data, saved on 2 different types of storage, with 1 copy stored offsite or in the cloud.
+
+Ransomware protection: All backups are encrypted, and at least one copy is kept completely offline so ransomware cannot lock or delete it.
+
+Recovery goals: Get the most critical systems back up and running within 4 hours, and make sure we never lose more than 24 hours' worth of work.
+
+Testing and restore order: Test restoring files every 3 months to confirm the backups actually work. If a major outage happens, systems are brought back in this order:
+
+Case-management server
+
+Email
+
+File shares
+
+Billing
+
+Guest Wi-Fi
 
 
 
