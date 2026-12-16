@@ -7,12 +7,67 @@
 📍 Greater Toronto Area, Ontario, Canada | 🔗 [(https://www.linkedin.com/in/jurgitaszpunar/)] | 📧 [szpunarjurgita@gmail.com]
 > **Target Roles:**  Network Support Analyst (NOC 22220), Junior SOC Analyst, Systems Administrator.
 ---
-1. Executive Summary
+Executive Summary
+
 True North Legal Partners is a 25-person law firm in Toronto that protects sensitive client files, so a cyberattack or outage would seriously hurt both clients and the business. To keep the firm safe, I designed a practical security plan that splits the network into four separate zones—staff, servers, IT, and guests—and uses strict firewall rules to block everything except necessary traffic. I also created security settings for the firm's Windows 11 computers, set up backups that can restore key systems within four hours, and wrote clear plans for watching for threats, handling ransomware, and tackling the biggest risks first. Finally, I built and tested the network in Cisco Packet Tracer to prove that staff can access the servers, guests can only use the internet, and staff cannot get into IT systems.
 
+About The Company
 
+True North Legal Partners LLP is a 25-person law firm in Toronto, Ontario that protects sensitive client case files, contracts, billing records, and emails. Because the firm must follow Canada's PIPEDA privacy law and the Law Society's strict confidentiality rules, its main security goals are to keep client data private, keep daily operations running, stop attacks from spreading, and recover quickly if something goes wrong. To achieve this, the firm focuses on defending against its biggest everyday risks, including phishing emails, ransomware, lost laptops, simple staff mistakes, and unsecured guest Wi-Fi.
 
+Network Design
 
+I split the network into four separate groups (called VLANs) so everything stays organized and safe. If a hacker gets into one group, they cannot easily get into the others.
+
+VLAN 10 (Staff): 10.20.10.0/24 for 23 staff computers
+
+VLAN 20 (Servers): 10.20.20.0/24 for 3 servers (case files, documents, and backups)
+
+VLAN 30 (IT): 10.20.30.0/24 for 2 IT computers
+
+VLAN 40 (Guests): 10.20.40.0/24 for visitor phones and laptops
+
+How It Works
+One main router connects to the internet and to a main switch. That switch connects to smaller switches for Staff, Servers, and IT. Guest Wi-Fi is kept completely separate so visitors can only use the internet and cannot reach company files.
+
+The router moves data between the groups and checks rules (ACLs) to block traffic that should not be allowed. Servers and IT computers keep the same address all the time, while Staff and Guests get theirs automatically. Unused ports on the switches are turned off, and only IT can change switch and router settings. Every group also uses the router as its main exit door (default gateway) so devices can reach outside their own group.
+
+Packet Tracer Testing
+In Packet Tracer, I watched a single piece of data move step by step from the computer, through the router and rule check, and out to its destination. Each time data passes through a router, its timer (TTL) drops by 1 so it cannot loop around the network forever.
+
+TO BE DELIVERED!!!!
+
+<img width="1122" height="713" alt="Cisco PT" src="https://github.com/user-attachments/assets/a56cf740-2a07-4e68-8f98-a62514641fa0" />
+
+<img width="1349" height="706" alt="Screenshot Router 2 " src="https://github.com/user-attachments/assets/a7df19f6-67fe-480e-8f70-a1c53ba5d8fd" />
+
+<img width="691" height="717" alt="PC0 Screenshots " src="https://github.com/user-attachments/assets/cb7b749f-1c1b-4007-b92e-b64f1ba833fe" />
+
+Firewall Rules
+The main rule of the firewall is simple: block everything unless a rule specifically lets it through. This is called a "default-deny" setup.
+
+Staff: Can reach the servers to open case files, but cannot reach the IT computers.
+
+IT: Can reach every group on the network so they can fix problems.
+
+Guests: Can only use the internet and are blocked from reaching any internal company devices.
+
+Servers: Cannot start new connections to staff computers on their own.
+
+Internet Traffic: Anything coming in from the internet that nobody asked for is blocked, while replies to requests our computers sent out are allowed.
+
+Everything Else: Blocked by default.
+
+What I Tested
+A staff computer could reach the case-management server (worked).
+
+A staff computer could not reach an IT computer (blocked).
+
+A guest device could not reach any internal group (blocked).
+
+A guest device could still use the internet (worked).
+
+<img width="747" height="718" alt="PC2 - Guest screenshot" src="https://github.com/user-attachments/assets/5bdef540-ce62-4c85-b04c-b0fa550f94dc" />
 
 
 
